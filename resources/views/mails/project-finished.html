@@ -1,0 +1,9 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Project.Name}} is done</h1>
+
+<p>You just completed the last open task in this project. Nice work!</p>
+
+{{template "mail::button" (dict "Label" "View the project" "URL" (route "projects.show" "project" .Project.ID))}}
+{{end}}

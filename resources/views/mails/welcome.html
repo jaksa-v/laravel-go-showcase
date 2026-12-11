@@ -1,0 +1,9 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Welcome, {{.User.Name}}!</h1>
+
+<p>Thanks for signing up. Create your first project to start tracking tasks.</p>
+
+{{template "mail::button" (dict "Label" "Go to your dashboard" "URL" (route "dashboard"))}}
+{{end}}

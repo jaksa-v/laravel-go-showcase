@@ -7,10 +7,14 @@ import (
 	"go.laravel.com/config"
 )
 
-type Services struct{}
+type Services struct {
+	ProjectsPerPage int
+}
 
 func New(env *config.Env, app *laravel.App) Services {
-	return Services{}
+	return Services{
+		ProjectsPerPage: env.Int("PROJECTS_PER_PAGE", 9),
+	}
 }
 
 func From(ctx context.Context) *Services {

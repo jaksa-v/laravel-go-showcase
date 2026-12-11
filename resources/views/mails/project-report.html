@@ -1,0 +1,20 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Project.Name}}</h1>
+
+<p>{{len .Open}} open tasks, {{.Completed}} completed, {{.Overdue}} overdue.</p>
+
+{{if .Open}}
+{{template "mail::table" (render "open-tasks" .)}}
+{{end}}
+
+{{template "mail::button" (dict "Label" "Open the project" "URL" (route "projects.show" "project" .Project.ID))}}
+{{end}}
+
+{{define "open-tasks"}}
+<table>
+<tr><th>Task</th><th>Priority</th><th>Due</th></tr>
+{{range .Open}}<tr><td>{{.Title}}</td><td>{{.Priority}}</td><td>{{if .DueOn}}{{.DueOn}}{{else}}—{{end}}</td></tr>{{end}}
+</table>
+{{end}}

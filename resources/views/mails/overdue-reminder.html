@@ -1,0 +1,18 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Hi {{.User.Name}},</h1>
+
+<p>These tasks are past their due date:</p>
+
+{{template "mail::table" (render "tasks" .)}}
+
+{{template "mail::button" (dict "Label" "Open your dashboard" "URL" (route "dashboard"))}}
+{{end}}
+
+{{define "tasks"}}
+<table>
+<tr><th>Task</th><th>Project</th><th>Due</th></tr>
+{{range .Tasks}}<tr><td>{{.Title}}</td><td>{{.Project.Name}}</td><td>{{.DueOn}}</td></tr>{{end}}
+</table>
+{{end}}

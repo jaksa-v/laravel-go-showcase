@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 
 import { GoArtwork } from '../welcome/artwork';
 
@@ -7,9 +7,34 @@ interface Props {
 }
 
 export default function Welcome({ laravelVersion }: Props) {
+    const { auth } = usePage().props;
+
     return (
         <>
             <Head title="Laravel" />
+
+            <nav className="fixed top-0 right-0 z-30 flex gap-2 p-4 text-sm">
+                {auth ? (
+                    <Link
+                        href="/dashboard"
+                        className="rounded-sm border border-[#19140035] px-5 py-1.5 dark:border-[#3E3E3A] dark:text-[#EDEDEC]"
+                    >
+                        Dashboard
+                    </Link>
+                ) : (
+                    <>
+                        <Link href="/login" className="rounded-sm px-5 py-1.5 dark:text-[#EDEDEC]">
+                            Log in
+                        </Link>
+                        <Link
+                            href="/register"
+                            className="rounded-sm border border-[#19140035] px-5 py-1.5 dark:border-[#3E3E3A] dark:text-[#EDEDEC]"
+                        >
+                            Register
+                        </Link>
+                    </>
+                )}
+            </nav>
 
             <div className="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] lg:justify-center lg:p-8 dark:bg-[#0a0a0a]">
                 <div className="flex w-full items-center justify-center opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
