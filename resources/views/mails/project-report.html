@@ -3,7 +3,7 @@
 {{define "content"}}
 <h1>{{.Project.Name}}</h1>
 
-<p>{{len .Open}} open tasks, {{.Completed}} completed, {{.Overdue}} overdue.</p>
+<p>{{len .Open}} open {{plural "task" (len .Open)}}, {{.Completed}} completed, {{.Overdue}} overdue.</p>
 
 {{if .Open}}
 {{template "mail::table" (render "open-tasks" .)}}

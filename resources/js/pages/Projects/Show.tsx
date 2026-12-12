@@ -71,43 +71,49 @@ export default function Show({ project, openTasks, completedTasks, priorities, c
                 </p>
             )}
 
-            <Card>
-                <Form
-                    action={`/projects/${project.id}/tasks`}
-                    method="post"
-                    resetOnSuccess
-                    options={{ preserveScroll: true }}
-                    className="grid gap-3 md:grid-cols-[1fr_8rem_10rem]"
-                >
-                    {({ errors, processing }) => (
-                        <>
-                            <Field label="New task" error={errors.title}>
-                                <Input name="title" placeholder="What needs doing?" required />
-                            </Field>
-                            <Field label="Priority" error={errors.priority}>
-                                <Select name="priority" defaultValue="medium">
-                                    {priorities.map((priority) => (
-                                        <option key={priority} value={priority}>
-                                            {priority}
-                                        </option>
-                                    ))}
-                                </Select>
-                            </Field>
-                            <Field label="Due" error={errors.due_on}>
-                                <Input type="date" name="due_on" />
-                            </Field>
-                            <div className="md:col-span-2">
-                                <Field label="Tags" error={errors.tags} hint="Comma separated, up to 5.">
-                                    <Input name="tags" placeholder="design, launch" />
+            {!archived && (
+                <Card>
+                    <Form
+                        action={`/projects/${project.id}/tasks`}
+                        method="post"
+                        resetOnSuccess
+                        options={{ preserveScroll: true }}
+                        className="grid gap-3 md:grid-cols-[1fr_8rem_10rem]"
+                    >
+                        {({ errors, processing }) => (
+                            <>
+                                <Field label="New task" error={errors.title}>
+                                    <Input name="title" placeholder="What needs doing?" required />
                                 </Field>
-                            </div>
-                            <button type="submit" className={`${buttonClass} self-end`} disabled={processing}>
-                                Add task
-                            </button>
-                        </>
-                    )}
-                </Form>
-            </Card>
+                                <Field label="Priority" error={errors.priority}>
+                                    <Select name="priority" defaultValue="medium">
+                                        {priorities.map((priority) => (
+                                            <option key={priority} value={priority}>
+                                                {priority}
+                                            </option>
+                                        ))}
+                                    </Select>
+                                </Field>
+                                <Field label="Due" error={errors.due_on}>
+                                    <Input type="date" name="due_on" />
+                                </Field>
+                                <div className="md:col-span-2">
+                                    <Field label="Tags" error={errors.tags} hint="Comma separated, up to 5.">
+                                        <Input name="tags" placeholder="design, launch" />
+                                    </Field>
+                                </div>
+                                <button
+                                    type="submit"
+                                    className={`${buttonClass} self-start md:mt-6.5 md:h-9.5`}
+                                    disabled={processing}
+                                >
+                                    Add task
+                                </button>
+                            </>
+                        )}
+                    </Form>
+                </Card>
+            )}
 
             <TaskList title={`Open (${openTasks.length})`} tasks={openTasks} empty="No open tasks." />
             <TaskList title="Recently completed" tasks={completedTasks} empty="Nothing completed yet." />
@@ -122,7 +128,7 @@ function TaskList({ title, tasks, empty }: { title: string; tasks: Task[]; empty
             {tasks.length === 0 ? (
                 <Card className="text-sm text-zinc-500">{empty}</Card>
             ) : (
-                <Card className="divide-y divide-zinc-100 p-0 dark:divide-zinc-800">
+                <Card padding="px-5 py-1.5" className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {tasks.map((task) => (
                         <TaskRow key={task.id} task={task} />
                     ))}
@@ -153,10 +159,11 @@ function TaskRow({ task }: { task: Task }) {
 
             <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <p className={`text-sm ${done ? 'text-zinc-400 line-through' : ''}`}>{task.title}</p>
+                {task.notes && <p className="text-xs whitespace-pre-line text-zinc-500">{task.notes}</p>}
                 <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
                     <PriorityBadge priority={task.priority} />
                     {task.due_on && (
-                        <span className={overdue ? 'font-medium text-red-600' : ''}>
+                        <span className={overdue ? 'font-medium text-red-600 dark:text-red-400' : ''}>
                             {overdue ? 'Overdue · ' : 'Due '}
                             {formatDate(task.due_on)}
                         </span>
@@ -178,7 +185,7 @@ function TaskRow({ task }: { task: Task }) {
                     method="delete"
                     as="button"
                     preserveScroll
-                    className="text-red-600 hover:underline"
+                    className="text-red-600 hover:underline dark:text-red-400"
                 >
                     Delete
                 </Link>

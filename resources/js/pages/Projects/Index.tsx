@@ -1,7 +1,7 @@
 import { Form, Link } from '@inertiajs/react';
 
 import Pagination from '../../components/Pagination';
-import { buttonClass, Card, Input, secondaryButtonClass } from '../../components/ui';
+import { buttonClass, Card, count, Input, secondaryButtonClass } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
 import type { Paginator, Project } from '../../types';
 
@@ -57,7 +57,8 @@ export default function Index({ projects, filters }: Props) {
             )}
 
             <p className="text-center text-sm text-zinc-500">
-                {projects.total} projects{projects.from && ` · showing ${projects.from}–${projects.to}`}
+                {count(projects.total, 'project')}
+                {projects.from && ` · showing ${projects.from}–${projects.to}`}
             </p>
             <Pagination links={projects.links} />
         </AppLayout>

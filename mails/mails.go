@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"go.laravel.com/mail"
+	"go.laravel.com/str"
 
 	"app/models"
 )
@@ -54,7 +55,7 @@ type OverdueReminder struct {
 
 func (m OverdueReminder) Build() mail.Message {
 	return mail.Message{
-		Subject: fmt.Sprintf("You have %d overdue tasks", len(m.Tasks)),
+		Subject: fmt.Sprintf("You have %d overdue %s", len(m.Tasks), str.Plural("task", len(m.Tasks))),
 		View:    "mails.overdue-reminder",
 		Data:    m,
 	}

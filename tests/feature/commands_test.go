@@ -19,7 +19,7 @@ func TestTheOverdueCommandListsLateTasks(t *testing.T) {
 		AssertSuccessful().
 		AssertOutputContains(late.Title).
 		AssertOutputContains("4 days late").
-		AssertErrorOutputContains("1 overdue tasks.")
+		AssertErrorOutputContains("1 overdue task.")
 }
 
 func TestThePruneCommandDeletesOldCompletedTasks(t *testing.T) {
@@ -28,7 +28,7 @@ func TestThePruneCommandDeletesOldCompletedTasks(t *testing.T) {
 	client.Travel(40 * 24 * time.Hour)
 	recent := client.Create(factories.Task.State(factories.CompletedTask))
 
-	client.Command("tasks:prune --days=30").AssertSuccessful().AssertErrorOutputContains("Pruned 1 completed tasks.")
+	client.Command("tasks:prune --days=30").AssertSuccessful().AssertErrorOutputContains("Pruned 1 completed task.")
 
 	client.AssertModelMissing(&old)
 	client.AssertModelExists(&recent)

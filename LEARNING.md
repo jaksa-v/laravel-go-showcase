@@ -147,6 +147,7 @@ Work through these roughly in order. Each row points at the file to read and the
 | Queued jobs | [jobs/project_report.go](jobs/project_report.go): `queue:"model"` re-fetches fresh data on the worker; `JobOptions` sets retries/backoff |
 | Dispatching | `queue.Dispatch(r, jobs.SendProjectReport{...})` in [handlers/projectreports](handlers/projectreports/projectreports.go) |
 | Mailables & views | [mails/mails.go](mails/mails.go) + [resources/views/mails](resources/views/mails/) (Go templates, `mail::layout`, `mail::button`, `mail::table`) |
+| View helpers | `ViewFuncs` in [bootstrap/app.go](bootstrap/app.go) gives mail views `plural` (`str.Plural`) |
 | Send vs queue mail | `mail.To(u).Send(...)` vs `.Queue(...)` |
 | Scheduler | [commands/schedule.go](commands/schedule.go): a job daily at 08:00 on one runner, commands daily/hourly |
 | Console commands | [commands/tasks.go](commands/tasks.go): flags, `c.Table`, `c.Paint`, `c.Successf` |
@@ -171,7 +172,7 @@ Work through these roughly in order. Each row points at the file to read and the
 | Forms | `<Form action method>` render-prop gives `errors` / `processing` |
 | Non-GET links | `<Link method="post" as="button">` for complete/archive/logout |
 | Deferred props | `inertia.Defer(...)` + `<Deferred data="overdue">` on the [Dashboard](resources/js/pages/Dashboard.tsx) |
-| Prefetching | `<Link prefetch>` in the nav |
+| Prefetching | `<Link prefetch>` in the nav. [app.tsx](resources/js/app.tsx) clears prefetched pages after every change, so they never show old data |
 
 ### Testing
 Everything above has a test in [tests/feature](tests/feature/). Patterns worth stealing:

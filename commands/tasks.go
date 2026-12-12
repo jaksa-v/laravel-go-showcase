@@ -8,6 +8,7 @@ import (
 	"go.laravel.com/console"
 	"go.laravel.com/date"
 	"go.laravel.com/model"
+	"go.laravel.com/str"
 
 	"app/models"
 )
@@ -48,17 +49,18 @@ func (o *OverdueTasks) Run(ctx context.Context, c *console.Console) error {
 	rows := make([][]string, 0, len(tasks))
 
 	for _, task := range tasks {
+		days := task.DueOn.DaysUntil(today)
 		rows = append(rows, []string{
 			fmt.Sprint(task.ID),
 			task.Title,
 			task.Project.Name,
 			task.Project.User.Email,
-			c.Paint(console.Warning, fmt.Sprintf("%d days late", task.DueOn.DaysUntil(today))),
+			c.Paint(console.Warning, fmt.Sprintf("%d %s late", days, str.Plural("day", days))),
 		})
 	}
 
 	c.Table([]string{"ID", "Task", "Project", "Owner", "Due"}, rows)
-	c.Warnf("%d overdue tasks.", len(tasks))
+	c.Warnf("%d overdue %s.", len(tasks), str.Plural("task", len(tasks)))
 
 	return nil
 }
@@ -83,7 +85,7 @@ func (p *PruneTasks) Run(ctx context.Context, c *console.Console) error {
 		return err
 	}
 
-	c.Successf("Pruned %d completed tasks.", deleted)
+	c.Successf("Pruned %d completed %s.", deleted, str.Plural("task", int(deleted)))
 
 	return nil
 }

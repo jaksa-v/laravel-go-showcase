@@ -1,6 +1,6 @@
 import { Deferred, Link } from '@inertiajs/react';
 
-import { buttonClass, Card, formatDate, PriorityBadge } from '../components/ui';
+import { buttonClass, Card, count, formatDate, PriorityBadge } from '../components/ui';
 import AppLayout from '../layouts/AppLayout';
 import type { Project, Task } from '../types';
 
@@ -36,7 +36,9 @@ export default function Dashboard({ stats, projects, overdue }: Props) {
                 {tiles.map((tile) => (
                     <Card key={tile.label}>
                         <p className="text-sm text-zinc-500">{tile.label}</p>
-                        <p className={`mt-1 text-3xl font-semibold ${tile.alert ? 'text-red-600' : ''}`}>
+                        <p
+                            className={`mt-1 text-3xl font-semibold ${tile.alert ? 'text-red-600 dark:text-red-400' : ''}`}
+                        >
                             {tile.value}
                         </p>
                     </Card>
@@ -67,7 +69,7 @@ export default function Dashboard({ stats, projects, overdue }: Props) {
                                 <Card className="h-full transition hover:border-zinc-400">
                                     <p className="font-medium">{project.name}</p>
                                     <p className="mt-1 text-sm text-zinc-500">
-                                        {project.open_tasks_count} open of {project.tasks_count} tasks
+                                        {project.open_tasks_count} open of {count(project.tasks_count ?? 0, 'task')}
                                     </p>
                                 </Card>
                             </Link>
@@ -85,19 +87,23 @@ function OverdueList({ tasks }: { tasks: Task[] }) {
     }
 
     return (
-        <Card className="divide-y divide-zinc-100 p-0 dark:divide-zinc-800">
+        <Card padding="px-5 py-1.5" className="divide-y divide-zinc-100 dark:divide-zinc-800">
             {tasks.map((task) => (
                 <Link
                     key={task.id}
                     href={`/projects/${task.project_id}`}
-                    className="flex items-center justify-between gap-3 py-2.5 text-sm"
+                    className="flex items-center gap-3 py-2.5 text-sm"
                 >
-                    <span className="flex items-center gap-2">
-                        <PriorityBadge priority={task.priority} />
+                    <PriorityBadge priority={task.priority} />
+                    <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:gap-2">
                         {task.title}
-                        <span className="text-zinc-400">· {task.project?.name}</span>
+                        <span className="text-zinc-400">{task.project?.name}</span>
                     </span>
-                    {task.due_on && <span className="text-red-600">{formatDate(task.due_on)}</span>}
+                    {task.due_on && (
+                        <span className="whitespace-nowrap text-red-600 dark:text-red-400">
+                            {formatDate(task.due_on)}
+                        </span>
+                    )}
                 </Link>
             ))}
         </Card>

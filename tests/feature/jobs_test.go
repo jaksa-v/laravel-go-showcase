@@ -42,7 +42,8 @@ func TestTheProjectReportEmailsTheOwner(t *testing.T) {
 	client.Attempt(jobs.SendProjectReport{Project: project}).AssertSucceeded()
 
 	emails.AssertSent(func(m mails.ProjectReport, email *mail.Email) bool {
-		return len(m.Open) == 1 && m.Completed == 1 && strings.Contains(email.HTML, "Ship it")
+		return len(m.Open) == 1 && m.Completed == 1 && strings.Contains(email.HTML, "Ship it") &&
+			strings.Contains(email.HTML, "1 open task,")
 	})
 }
 
@@ -60,6 +61,9 @@ func TestOverdueRemindersGoToEachOwnerOnce(t *testing.T) {
 	emails.AssertQueuedTimes[mails.OverdueReminder](2)
 	emails.AssertQueued(func(m mails.OverdueReminder, _ mail.QueuedEmail) bool {
 		return m.User.ID == project.UserID && len(m.Tasks) == 2
+	})
+	emails.AssertQueued(func(m mails.OverdueReminder, _ mail.QueuedEmail) bool {
+		return m.Build().Subject == "You have 1 overdue task"
 	})
 }
 

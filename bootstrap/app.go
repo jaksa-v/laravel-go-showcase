@@ -1,12 +1,16 @@
 package bootstrap
 
 import (
+	"context"
+	"html/template"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/sqlite"
 	"go.laravel.com/inertia"
+	"go.laravel.com/str"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -43,6 +47,9 @@ func Options() laravel.Options {
 			})
 		},
 		Views: resources.Views,
+		ViewFuncs: func(context.Context) template.FuncMap {
+			return template.FuncMap{"plural": str.Plural}
+		},
 
 		Drivers:    []db.Driver{sqlite.Driver},
 		Migrations: migrations.All,
