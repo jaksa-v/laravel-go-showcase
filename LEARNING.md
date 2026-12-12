@@ -16,7 +16,7 @@ Read those docs alongside this guide. The online docs live at https://laravel.co
 
 ## 1. Running it
 
-**Prerequisites:** Go 1.27+, and Node 22+ for the frontend. Herd installs Node under
+**Prerequisites:** Go 1.27+, and Node 22.18+ or 24.11+ for the frontend. Herd installs Node under
 `~/Library/Application Support/Herd/config/nvm`, but doesn't put it on your `PATH`. Either
 `brew install node`, or add Herd's copy to your shell profile:
 
@@ -27,7 +27,9 @@ export PATH="$HOME/Library/Application Support/Herd/config/nvm/versions/node/v24
 Then:
 
 ```sh
+cp .env.example .env              # first time only
 npm install                       # first time only
+laravel key:generate              # first time only
 laravel migrate:fresh             # SQLite file at storage/database.sqlite
 laravel db:seed                   # test@example.com / password, plus sample projects
 npm run dev                       # Go server (hot reload via air) + queue worker + Vite

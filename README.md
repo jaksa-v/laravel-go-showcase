@@ -1,34 +1,55 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Taskboard
 
-## About Laravel
+A small project and task manager built to learn [Laravel for Go](https://laravel.com/go/docs). It puts
+the framework's core features to work in one tested app, with a guide that explains where each one lives.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+**New here? Start with [LEARNING.md](LEARNING.md).** It maps each concept to the file that shows it,
+lists the differences from Laravel PHP, and ends with exercises.
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+## What it covers
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **HTTP:** resource and nested routes, middleware, typed form validation, rate limiting
+- **Database:** migrations, models, relationships, scopes, eager loading, transactions, factories, seeders
+- **Auth:** registration, login, policies, and a JSON API with bearer tokens
+- **Background work:** events, listeners, queued jobs, emails, scheduled tasks, console commands
+- **Frontend:** Inertia, React, TypeScript, and Tailwind, with flash messages and deferred props
+- **Testing:** feature tests with fakes for mail, queues, and events, plus time travel
 
-## Learning Laravel
+## Getting started
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+You'll need Go 1.27+ and Node 22.18+ or 24.11+. The app uses SQLite, so there's no database server to install.
 
-## Code of Conduct
+```sh
+git clone https://github.com/jaksa-v/laravel-go-showcase.git
+cd laravel-go-showcase
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+cp .env.example .env
+npm install
+go run . key:generate
+go run . migrate
+go run . db:seed
 
-## Security Vulnerabilities
+npm run dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Open http://localhost:8000 and log in as `test@example.com` with the password `password`.
+
+`npm run dev` runs the Go server, a queue worker, and Vite, and reloads when you change the code. Emails
+are written to its output instead of being sent.
+
+## Useful commands
+
+| Command | What it does |
+| --- | --- |
+| `go test ./...` | Run the tests |
+| `go run . route:list` | List every route |
+| `go run . tasks:overdue` | List overdue tasks |
+| `go run . migrate:fresh` | Drop all tables and rebuild them (run `db:seed` again after) |
+| `npm run check` | Check frontend formatting and linting |
+| `npm run types:check` | Type-check the frontend |
+
+With the Laravel CLI installed, you can write `laravel route:list` instead of `go run . route:list`.
 
 ## License
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Released under the [MIT license](LICENSE.md). Scaffolded from the Laravel for Go application skeleton.
